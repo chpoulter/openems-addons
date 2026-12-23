@@ -28,7 +28,7 @@ import io.openems.edge.evcs.api.Status;
 
 public enum ChargingState implements OptionsEnum {
 
-    A1( 2, Plug.UNPLUGGED, Status.CHARGING_REJECTED,  "No vehicle plugged, Charging disabled"),
+    A1( 2, Plug.UNPLUGGED, Status.NOT_READY_FOR_CHARGING,  "No vehicle plugged, Charging disabled"),
     B1( 4, Plug.PLUGGED,   Status.CHARGING_REJECTED,  "Vehicle plugged without charging request, Charging disabled"),
     C1( 6, Plug.PLUGGED,   Status.CHARGING_REJECTED,  "Vehicle plugged with charging request, Charging disabled"),
     A2( 3, Plug.UNPLUGGED, Status.READY_FOR_CHARGING, "No vehicle plugged, Charging enabled"),
