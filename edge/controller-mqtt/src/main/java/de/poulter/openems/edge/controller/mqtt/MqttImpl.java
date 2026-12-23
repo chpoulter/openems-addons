@@ -1,13 +1,14 @@
 package de.poulter.openems.edge.controller.mqtt;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Dictionary;
+import java.util.Hashtable;
 
 import org.eclipse.paho.mqttv5.client.IMqttClient;
 import org.eclipse.paho.mqttv5.client.IMqttToken;
 import org.eclipse.paho.mqttv5.client.MqttConnectionOptions;
 import org.eclipse.paho.mqttv5.common.MqttMessage;
+import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.Activate;
@@ -22,13 +23,10 @@ import org.slf4j.LoggerFactory;
 import de.poulter.openems.lib.utils.ObjectDumper;
 import io.openems.common.exceptions.OpenemsError.OpenemsNamedException;
 import io.openems.common.exceptions.OpenemsException;
-import io.openems.common.jsonrpc.request.UpdateComponentConfigRequest.Property;
-import io.openems.common.jsonrpc.type.UpdateComponentConfig.Request;
 import io.openems.edge.common.channel.WriteChannel;
 import io.openems.edge.common.component.AbstractOpenemsComponent;
 import io.openems.edge.common.component.ComponentManager;
 import io.openems.edge.common.component.OpenemsComponent;
-import io.openems.edge.common.user.User;
 import io.openems.edge.controller.api.Controller;
 
 ///daten/Projekte/openems/openems/io.openems.edge.controller.api.mqtt/src/io/openems/edge/controller/api/mqtt/
@@ -48,6 +46,9 @@ public class MqttImpl extends AbstractOpenemsComponent implements Mqtt, Controll
 
     @Reference
     private ComponentManager componentManager;
+
+    @Reference
+    private ConfigurationAdmin configurationAdmin;
 
     private MqttLifecycleManager mqttLifecycleManager;
     private Config config;
@@ -138,16 +139,15 @@ public class MqttImpl extends AbstractOpenemsComponent implements Mqtt, Controll
 
                 String key = propertyId.substring(9);
 
-                Property property = new Property(key, payloadValue);
+                Configuration config = configurationAdmin.getConfiguration(componentId, null);
+                Dictionary<String, Object> properties = config.getProperties();
+                if (properties == null) {
+                    properties = new Hashtable<>();
+                }
+                properties.put(key, payloadValue);
 
-                List<Property> properties = new ArrayList<>();
-                properties.add(property);
-
-                User user = null;
-                Request request = new Request(componentId, properties);
-
-                log.info("Running update configuration request: " + ObjectDumper.objectToJsonString(request));
-                componentManager.handleUpdateComponentConfigRequest(user, request);
+                log.info("Running update configuration request: " + ObjectDumper.objectToJsonString(properties));
+                config.update(properties);
 
             } else {
                 log.info("Setting " + payloadValue + " on component " + componentId + ", channel: " + channelId + ".");

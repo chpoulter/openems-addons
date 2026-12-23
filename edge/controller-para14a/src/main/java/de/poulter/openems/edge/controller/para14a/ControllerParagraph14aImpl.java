@@ -61,8 +61,6 @@ import io.openems.edge.timedata.api.Timedata;
 import io.openems.edge.timedata.api.TimedataProvider;
 import io.openems.edge.timedata.api.utils.CalculateActiveTime;
 
-import io.openems.common.utils.IntUtils;
-
 @Designate(ocd = Config.class, factory = true)
 @Component(
     name = "Controller.Paragraph14aEnWG",
@@ -432,7 +430,7 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
         activePowerLimit += gridActivePower + pvInverterActivePower;
         logDebug("activePowerLimit " + activePowerLimit);
 
-        activePowerLimit = IntUtils.fitWithin(0, pvInverterMaxActivePower, activePowerLimit);
+        activePowerLimit = Math.clamp(activePowerLimit, 0, pvInverterMaxActivePower);
         logDebug("activePowerLimit " + activePowerLimit);
 
         activePowerLimit = (int) pvInverterActivePowerLimitMean.nextValue(activePowerLimit);

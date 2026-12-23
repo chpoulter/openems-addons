@@ -11,7 +11,7 @@ pipeline {
 
     tools {
         maven 'maven-3.9.x'
-        jdk 'Java 21'
+        jdk 'Java 25'
     }
 
     stages {

@@ -59,8 +59,9 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <java.version>25</java.version>
 
-    <openems.version>2026.11.0-353</openems.version>
+    <openems.version>2026.12.0-360</openems.version>
 
     <version>1.28.6</version>
     <revision>${version}-SNAPSHOT</revision>
@@ -97,19 +98,19 @@
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <version>3.20.0</version>
+        <version>3.22.0</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>33.5.0-jre</version>
+        <version>33.8.0-jre</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
         <groupId>com.google.code.gson</groupId>
         <artifactId>gson</artifactId>
-        <version>2.13.2</version>
+        <version>2.15.0</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
@@ -123,7 +124,7 @@
       <dependency>
         <groupId>io.openems</groupId>
         <artifactId>j2mod</artifactId>
-        <version>3.2.2-openems.2</version>
+        <version>3.4.0-openems.2</version>
         <scope>provided</scope>
       </dependency>
 
@@ -154,12 +155,6 @@
       </dependency>
       <dependency>
         <groupId>org.osgi</groupId>
-        <artifactId>org.osgi.service.metatype.annotations</artifactId>
-        <version>1.4.1</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.osgi</groupId>
         <artifactId>org.osgi.util.tracker</artifactId>
         <version>1.5.4</version>
         <scope>provided</scope>
@@ -172,8 +167,20 @@
       </dependency>
       <dependency>
         <groupId>org.osgi</groupId>
+        <artifactId>org.osgi.service.metatype.annotations</artifactId>
+        <version>1.4.1</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.osgi</groupId>
         <artifactId>org.osgi.framework</artifactId>
         <version>1.10.0</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.osgi</groupId>
+        <artifactId>osgi.core</artifactId>
+        <version>8.0.0</version>
         <scope>provided</scope>
       </dependency>
 
@@ -261,13 +268,13 @@
       <dependency>
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter-engine</artifactId>
-        <version>6.1.0-M1</version>
+        <version>6.1.3</version>
         <scope>test</scope>
       </dependency>
       <dependency>
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter-params</artifactId>
-        <version>6.1.0-M1</version>
+        <version>6.1.3</version>
         <scope>test</scope>
       </dependency>
     </dependencies>
@@ -278,14 +285,13 @@
 
     <plugins>
 
-      <!-- OpenEMS uses java 21 -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.14.0</version>
+        <version>3.16.0</version>
         <configuration>
-          <source>21</source>
-          <target>21</target>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
         </configuration>
       </plugin>
 
@@ -293,7 +299,7 @@
       <plugin>
         <groupId>org.apache.felix</groupId>
         <artifactId>maven-bundle-plugin</artifactId>
-        <version>6.0.0</version>
+        <version>6.2.0</version>
         <extensions>true</extensions>
         <configuration>
           <instructions>
@@ -315,7 +321,7 @@
 
       <plugin>
         <artifactId>maven-resources-plugin</artifactId>
-        <version>3.3.1</version>
+        <version>3.5.0</version>
         <executions>
           <execution>
             <id>copy-resource-one</id>
@@ -340,7 +346,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
-        <version>1.6.0</version>
+        <version>1.10.1</version>
         <configuration>
           <updatePomFile>true</updatePomFile>
           <flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -391,7 +397,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>license-maven-plugin</artifactId>
-        <version>2.5.0</version>
+        <version>2.10.1</version>
       </plugin>
     </plugins>
   </reporting>
@@ -408,7 +414,7 @@
           <plugin>
             <groupId>org.owasp</groupId>
             <artifactId>dependency-check-maven</artifactId>
-            <version>12.1.0</version>
+            <version>13.1.0</version>
             <executions>
               <execution>
                 <goals>
@@ -438,7 +444,7 @@
           <plugin>
             <groupId>com.github.codemonstur</groupId>
             <artifactId>maven-check-license</artifactId>
-            <version>1.1.0</version>
+            <version>1.5.0</version>
             <executions>
               <execution>
                 <phase>validate</phase>
@@ -476,7 +482,7 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>license-maven-plugin</artifactId>
-            <version>2.7.1</version>
+            <version>2.10.1</version>
             <executions>
               <execution>
                 <goals>

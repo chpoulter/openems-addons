@@ -76,7 +76,6 @@ import io.openems.edge.common.modbusslave.ModbusSlave;
 import io.openems.edge.common.modbusslave.ModbusSlaveNatureTable;
 import io.openems.edge.common.modbusslave.ModbusSlaveTable;
 import io.openems.edge.common.taskmanager.Priority;
-import io.openems.edge.common.type.TypeUtils;
 import io.openems.edge.meter.api.ElectricityMeter;
 import io.openems.edge.pvinverter.api.ManagedSymmetricPvInverter;
 
@@ -323,7 +322,7 @@ public class SolarEdgeSe9kPvInverterImpl extends AbstractSunSpecPvInverter imple
         Value<Float> overrideActivePowerValue = getOverrideActivePower();
         float overrideActivePower = overrideActivePowerValue.orElse(-1f);
         if (overrideActivePower >= 0) {
-            overrideActivePower = TypeUtils.fitWithin(0.0f, 100.0f, overrideActivePower);
+            overrideActivePower = Math.clamp(overrideActivePower, 0.0f, 100.0f);
             diffTimeApplyEpcDynamicActivePowerLimit.nextValue(getEpcCommandTimeout().asOptional(), overrideActivePower);
             return;
         }
@@ -345,7 +344,7 @@ public class SolarEdgeSe9kPvInverterImpl extends AbstractSunSpecPvInverter imple
         logDebug("epcDynamicActivePowerLimit " + epcDynamicActivePowerLimit);
 
         // fit in boundaries
-        epcDynamicActivePowerLimit = TypeUtils.fitWithin(1.0d, 100.0d, epcDynamicActivePowerLimit);
+        epcDynamicActivePowerLimit = Math.clamp(epcDynamicActivePowerLimit, 1.0d, 100.0d);
         logDebug("epcDynamicActivePowerLimit " + epcDynamicActivePowerLimit);
 
         // apply mean
@@ -357,12 +356,12 @@ public class SolarEdgeSe9kPvInverterImpl extends AbstractSunSpecPvInverter imple
     }
 
     private void applyEpcDynamicReactivePowerLimit() throws OpenemsNamedException {
-        float epcDynamicReactivePowerLimit = TypeUtils.fitWithin(0.0f, 100.0f, reactivePowerRef);
+        float epcDynamicReactivePowerLimit = Math.clamp(reactivePowerRef, 0.0f, 100.0f);
         diffTimeApplyEpcDynamicReactivePowerLimit.nextValue(getEpcCommandTimeout().asOptional(), epcDynamicReactivePowerLimit);
     }
 
     private void applyEpcDynamicCosPhiRef() throws OpenemsNamedException {
-        float epcDynamicCosPhiRef = TypeUtils.fitWithin(-1.0f, 1.0f, cosPhiRef);
+        float epcDynamicCosPhiRef = Math.clamp(cosPhiRef, -1.0f, 1.0f);
         diffTimeApplyaEpcDynamicCosPhiRef.nextValue(getEpcCommandTimeout().asOptional(), epcDynamicCosPhiRef);
     }
 
