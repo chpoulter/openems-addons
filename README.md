@@ -17,9 +17,23 @@ mvn versions:display-dependency-updates
 
 ## extra commands
 
-OWASP check: mvn -P security verify
-License check: mvn -P license validate
-License 3-party: mvn -P license generate-resources
+OWASP check:
+
+```
+mvn -P security verify
+```
+
+License check:
+
+```
+mvn -P license validate
+```
+
+License 3-party:
+
+```
+mvn -P license generate-resources
+```
 
 ## License
 
