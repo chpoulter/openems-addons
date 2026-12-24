@@ -109,6 +109,7 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
     private Optional<Integer> evcsClusterMaximumAllowedPowerToDistribute = Optional.empty();
     private WeightedMean evcsClusterMaximumAllowedPowerToDistributeMean = new WeightedMean(15d ,15d ,15d ,15d ,20d ,30d ,40d ,50d ,60d ,75d);
     private CalculateActiveTime evcsRestrictionTime = new CalculateActiveTime(this, ControllerParagraph14a.ChannelId.EVCS_RESTRICTION_TIME);
+    private int pMinEvcsCount = 0;
 
     // misc
     private ProductionManagment production = ProductionManagment.OFF;
@@ -146,6 +147,7 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
 
         debugMode = config.debugMode();
         relaisMode = config.relaisMode();
+        pMinEvcsCount = config.pMinEvcsCount();
 
         production = ProductionManagment.OFF;
         consumption = ConsumptionManagment.OFF;
@@ -160,6 +162,7 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
 
         production = ProductionManagment.OFF;
         consumption = ConsumptionManagment.OFF;
+        pMinEvcsCount = 0;
 
         getRunFailedChannel().setNextValue(false);
     }
@@ -499,17 +502,16 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
     }
 
     private int determineGleichzeitigkeitsfaktor(int evcs) {
-        if (evcs < 2) return 0;
-        if (evcs == 2) return 80;
-        if (evcs == 3) return 75;
-        if (evcs == 4) return 70;
-        if (evcs == 5) return 65;
-        if (evcs == 6) return 60;
-        if (evcs == 7) return 55;
-        if (evcs == 8) return 50;
-        if (evcs > 8) return 45;
-
-        return 0;
+        return switch (evcs) {
+            case 2 -> 80;
+            case 3 -> 75;
+            case 4 -> 70;
+            case 5 -> 65;
+            case 6 -> 60;
+            case 7 -> 55;
+            case 8 -> 50;
+            default -> evcs > 8 ? 45 : 0;
+        };
     }
 
     private void calculateEvcsClusterMaximumAllowedPowerToDistribute() {
@@ -528,7 +530,10 @@ public class ControllerParagraph14aImpl extends AbstractOpenemsComponent
             return;
         }
 
-        int evcsCount = evcsCluster.getEvcsCount().orElse(0);
+        int evcsCount = Math.max(0, switch(pMinEvcsCount) {
+            case 0 -> evcsCluster.getEvcsCount().orElse(0);
+            default -> pMinEvcsCount;
+        });
         _setEvcsCount(evcsCount);
 
         if (ConsumptionManagment.FULL.equals(consumption)) {

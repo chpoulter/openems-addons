@@ -43,6 +43,7 @@ public class MyConfig extends AbstractComponentConfig implements Config {
         private String gridMeterId;
         private String pvInverterId;
         private String evcsClusterId;
+        public int pMinEvcsCount = 0;
 
         private Builder() {
         }
@@ -94,6 +95,11 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 
         public Builder setEvcsClusterId(String evcsClusterId) {
             this.evcsClusterId = evcsClusterId;
+            return this;
+        }
+
+        public Builder setPMinEvcsCount(int pMinEvcsCount) {
+            this.pMinEvcsCount = pMinEvcsCount;
             return this;
         }
 
@@ -175,6 +181,11 @@ public class MyConfig extends AbstractComponentConfig implements Config {
     @Override
     public String evcsCluster_target() {
         return ConfigUtils.generateReferenceTargetFilter(id(), evcsCluster_id());
+    }
+
+    @Override
+    public int pMinEvcsCount() {
+        return builder.pMinEvcsCount;
     }
 
 }
