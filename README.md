@@ -35,6 +35,37 @@ License 3-party:
 mvn -P license generate-resources
 ```
 
+## Deploy into OpenEMS
+
+Currently I use Option 1 because the OpenEMS component manager acts strange when using option 2. 
+
+### Option 1
+
+Just inject the addon jars into the OpenEMS jar. Create this directory structure
+
+target/openems-edge.jar<br>
+target/jar/my-extra-component-1.jar<br>
+target/jar/my-extra-component-2.jar<br>
+
+```
+cd target
+jar xf openems-edge.jar launcher.properties 
+BUNDLES=$(find jar -maxdepth 1 -name "*.jar" | sort | paste -sd, -)
+sed -i'' "s|^launch.bundles=\(.*\)|launch.bundles=\1,$BUNDLES|" launcher.properties
+jar uf openems-edge.jar launcher.properties jar/*.jar
+```
+
+### Option 2
+
+Add addon jars into load folder. Felix will read any jar from that folder additionally.
+In the destination create following directory structure:
+
+openems/openems-edge.jar<br>
+openems/load/my-extra-component-1.jar<br>
+openems/load/my-extra-component-2.jar<br>
+
+Maybe you'll need -Dfelix.fileinstall.dir=openems/load 
+
 ## License
 
 Copyright © 2025 Christian Poulter <devel(at)poulter.de>
