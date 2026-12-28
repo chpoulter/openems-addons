@@ -243,6 +243,7 @@ public class UserServiceImpl implements UserService {
 
         } catch (NamingException ex) {
             log.error("Could not access LDAP.", ex);
+            ldapContextManager.reconnect();
 
             return Optional.empty();
         }
@@ -255,12 +256,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void registerAdminUser(String setupKey, String username, String password, Language language) throws OpenemsNamedException {
-        throw new UnsupportedOperationException("Please manage users using your favorite LDAP administration tool.");
+        throw new UnsupportedOperationException("Please manage users using your favourite LDAP administration tool.");
     }
 
     @Override
     public void updateLanguage(Language language) {
-        throw new UnsupportedOperationException("Please manage users using your favorite LDAP administration tool.");
+        throw new UnsupportedOperationException("Please manage users using your favourite LDAP administration tool.");
     }
 
 }

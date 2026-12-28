@@ -45,6 +45,7 @@ public class LdapContextManager {
     private InitialDirContext context;
 
     private boolean active;
+    private int reconnects = 0;
 
     private final Object lock = new Object();
 
@@ -91,7 +92,9 @@ public class LdapContextManager {
     }
 
     public void reconnect() {
-        log.info("Reconnecting LDAP context.");
+        reconnects++;
+
+        log.info("Reconnecting LDAP context (" + reconnects + ").");
 
         close();
     }
@@ -118,4 +121,5 @@ public class LdapContextManager {
             context = null;
         }
     }
+
 }
